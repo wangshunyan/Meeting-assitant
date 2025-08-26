@@ -1,0 +1,6 @@
+.DS_Store
+
+.cloudbase
+.cursor
+
+api/config.js

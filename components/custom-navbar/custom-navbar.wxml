@@ -1,0 +1,15 @@
+<!--components/custom-navbar/custom-navbar.wxml-->
+<view class="nav-bar-placeholder" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+<view class="nav-bar-container" style="height: {{statusBarHeight + navBarHeight}}px;">
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <view class="nav-bar" style="height: {{navBarHeight}}px;">
+    <view class="back-button {{backActive ? 'active' : ''}}" wx:if="{{showBackButton}}" catch:tap="handleBack">
+      <image class="back-icon" src="/static/images/icon-back.png" mode="aspectFit" />
+      <text class="button-text">返回</text>
+    </view>
+    <view class="title">{{title}}</view>
+    <view class="home-button {{homeActive ? 'active' : ''}}" wx:if="{{showHomeButton}}" catch:tap="handleGoHome">
+      <image class="home-icon" src="/static/images/icon-home.png" mode="aspectFit" />
+    </view>
+  </view>
+</view> 

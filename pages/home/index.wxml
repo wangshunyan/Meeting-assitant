@@ -1,0 +1,44 @@
+<custom-navbar title="会议助手" />
+<!--pages/home/index.wxml-->
+<view class="container login-container">
+  <view class="top-section">
+    <view class="welcome-container">
+      <text class="welcome-text">欢迎使用会议助手小程序</text>
+      <view class="title-underline"></view>
+    </view>
+    <view class="logo-area">
+      <!-- 小程序的 Logo -->
+      <view class="logo-wrapper">
+        <image class="logo-icon" src="/static/images/icon-logo.png" mode="aspectFill"></image>
+      </view>
+      <!-- 装饰性小气泡 -->
+      <view class="bubble1"></view>
+      <view class="bubble2"></view>
+      <view class="bubble3"></view>
+      <view class="bubble4"></view>
+      <view class="bubble5"></view>
+      <view class="bubble6"></view>
+    </view>
+  </view>
+
+  <view class="content-area">
+    <view class="button-area">
+      <button class="login-button admin-login" bind:tap="handleAdminLogin">
+        <image class="button-icon" src="/static/images/icon-admin.png" mode="aspectFit"></image>
+        <text>管理员登录</text>
+      </button>
+    </view>
+
+    <view class="agreement-area {{shakeAnimation}}" bindtap="toggleAgreement">
+      <view class="checkbox {{isAgreed ? 'checked' : ''}}">
+        <text wx:if="{{isAgreed}}" class="check-mark">✓</text>
+      </view>
+      <view class="agreement-text-container">
+        <text class="agreement-text">我已阅读并同意</text>
+        <navigator class="link" url="/pages/agreement/service-agreement" catch:tap="stopPropagation">《服务协议》</navigator>
+        <text class="agreement-text">及</text>
+        <navigator class="link" url="/pages/agreement/privacy-policy" catch:tap="stopPropagation">《隐私政策》</navigator>
+      </view>
+    </view>
+  </view>
+</view> 

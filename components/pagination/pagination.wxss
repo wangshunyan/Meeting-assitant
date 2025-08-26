@@ -1,0 +1,120 @@
+/* 分页容器 */
+.pagination-wrapper {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-top: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 30rpx;
+}
+
+/* 分页信息 */
+.pagination-info {
+  text-align: center;
+  font-size: 26rpx;
+  color: #606266;
+  margin-bottom: 20rpx;
+}
+
+/* 分页控件 */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 0 10rpx;
+}
+
+/* 在controls内部的直接子元素之间设置横向间距 */
+.pagination-control-item {
+  margin-right: 16rpx;
+}
+
+/* 最后一个不需要右间距 */
+.pagination-control-item:last-child {
+  margin-right: 0;
+}
+
+/* 上一页/下一页按钮 */
+.page-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fc;
+  border: 1rpx solid #e4e7ed;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  color: #606266;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.page-btn.disabled {
+  background-color: #f5f5f5;
+  color: #c0c4cc;
+  border-color: #e4e7ed;
+}
+
+.page-btn:not(.disabled):active {
+  background-color: #e4e7ed;
+}
+
+/* 页码容器 */
+.page-numbers {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* 页码按钮 */
+.page-number {
+  min-width: 64rpx;
+  width: auto;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fc;
+  border: 1rpx solid #e4e7ed;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #606266;
+  transition: all 0.2s;
+  padding: 0 12rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin-right: 8rpx; /* 间距替换 gap */
+}
+
+/* 去除最后一个页码的右间距 */
+.page-number:last-child {
+  margin-right: 0;
+}
+
+/* 当前页码高亮 */
+.page-number.active {
+  background-color: #409eff;
+  color: white;
+  border-color: #409eff;
+  font-weight: 500;
+}
+
+/* 页码按钮点击效果 */
+.page-number:not(.active):not(.ellipsis):active {
+  background-color: #e4e7ed;
+}
+
+/* 省略号样式 */
+.page-number.ellipsis {
+  background-color: transparent;
+  border: none;
+  color: #c0c4cc;
+  cursor: default;
+  min-width: 40rpx;
+}
+
+.page-number.ellipsis:active {
+  background-color: transparent;
+} 

@@ -1,0 +1,98 @@
+/**app.wxss**/
+:root {
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+  
+  --text-color-primary: #303133;
+  --text-color-regular: #606266;
+  --text-color-secondary: #909399;
+  --text-color-placeholder: #c0c4cc;
+
+  --border-color-base: #dcdfe6;
+  --background-color-base: #f5f7fa;
+
+  --font-size-large: 36rpx;
+  --font-size-medium: 32rpx;
+  --font-size-base: 28rpx;
+  --font-size-small: 24rpx;
+
+  --border-radius-base: 8rpx;
+}
+
+/* 全局字体设置，确保跨平台一致性 */
+page {
+  background-color: var(--background-color-base);
+  color: var(--text-color-primary);
+  font-size: var(--font-size-base);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+/* 确保所有文本元素使用统一字体 */
+text, view, button, input, textarea, label, navigator, image, scroll-view, swiper, picker, switch, slider, radio, checkbox, form {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 特别针对button组件的字体设置 */
+button {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif !important;
+  font-weight: 400;
+}
+
+/* 针对button的伪元素也设置字体 */
+button::after {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: var(--border-radius-base);
+  margin: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.button-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-radius: var(--border-radius-base);
+    padding: 20rpx;
+    text-align: center;
+    font-size: var(--font-size-medium);
+} 

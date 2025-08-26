@@ -1,0 +1,16 @@
+<!--pages/agreement/privacy-policy.wxml-->
+<custom-navbar title="隐私政策" showBackButton="{{true}}" />
+
+<scroll-view 
+  class="container agreement-container" 
+  scroll-y="true" 
+  enable-back-to-top="true"
+  style="height: {{scrollViewHeight}}px;"
+>
+  <view class="agreement-content">
+    <text class="title">隐私政策</text>
+    <view class="content">
+      <rich-text nodes="{{content}}" />
+    </view>
+  </view>
+</scroll-view> 

@@ -1,0 +1,428 @@
+/* pages/home/index.wxss */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #4facfe 0%, #00f2fe 50%, #ffffff 50%, #ffffff 100%);
+}
+
+.top-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-container {
+  padding: 120rpx 40rpx 80rpx;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.welcome-text {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+  text-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.25);
+  position: relative;
+  display: inline-block;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-text::after {
+  content: '';
+  position: absolute;
+  bottom: -20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120rpx;
+  height: 4rpx;
+  background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.6) 100%);
+  border-radius: 2rpx;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 10rpx rgba(255, 255, 255, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 20rpx rgba(255, 255, 255, 0.8);
+  }
+}
+
+.logo-area {
+  width: 100%;
+  height: 35vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  overflow: hidden;
+  position: relative;
+}
+
+.logo-wrapper {
+  width: 360rpx;
+  height: 360rpx;
+  position: relative;
+  z-index: 2;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(20rpx);
+  box-shadow: 
+    0 20rpx 40rpx rgba(0, 0, 0, 0.1),
+    0 0 0 2rpx rgba(255, 255, 255, 0.25);
+  animation: logoFloat 6s ease-in-out infinite;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.logo-icon {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.05);
+  }
+}
+
+.content-area {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 60rpx 80rpx 80rpx;
+  box-sizing: border-box;
+  justify-content: center;
+  background: #ffffff;
+  position: relative;
+  border-top-left-radius: 40rpx;
+  border-top-right-radius: 40rpx;
+  margin-top: -40rpx;
+  z-index: 3;
+  box-shadow: 0 -10rpx 30rpx rgba(0, 0, 0, 0.1);
+}
+
+.button-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30rpx;
+}
+
+.login-button {
+  width: 100%;
+  height: 110rpx;
+  line-height: 110rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: 55rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  transition: all 0.3s ease;
+  letter-spacing: 1rpx;
+}
+
+.admin-login {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  color: #111827; /* 与 live-player 主色系一致的深灰 */
+  border: 1px solid #e5e7eb;
+}
+
+.button-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+}
+
+.login-button:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
+}
+
+.agreement-area {
+  font-size: 28rpx;
+  color: #6b7280; /* 与播放页辅助文字色调统一 */
+  margin-top: 100rpx;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.agreement-text-container {
+  flex: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.agreement-text {
+  display: inline;
+}
+
+.agreement-area .link {
+  color: #2563eb; /* 与播放页链接蓝一致 */
+  display: inline;
+  text-decoration: underline;
+}
+
+.checkbox {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  border: 2rpx solid #dee2e6;
+  margin-right: 16rpx;
+  margin-top: 2rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.checkbox.checked {
+  background: linear-gradient(135deg, #5865f2 0%, #4c63d2 100%);
+  border-color: #5865f2;
+  box-shadow: 0 4rpx 12rpx rgba(88, 101, 242, 0.3);
+}
+
+.check-mark {
+  color: white;
+  font-size: 18rpx;
+  font-weight: bold;
+}
+
+/* Shake Animation */
+.shake-animation {
+  animation: shake 0.5s;
+}
+
+.top-section::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -20%;
+  width: 300rpx;
+  height: 300rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite;
+  z-index: 1;
+}
+
+.top-section::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  left: -15%;
+  width: 250rpx;
+  height: 250rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite reverse;
+  z-index: 1;
+}
+
+.logo-area::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  animation: pulse 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+.logo-area::after {
+  content: '';
+  position: absolute;
+  bottom: 30%;
+  right: 15%;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite 1s;
+  z-index: 1;
+}
+
+/* 小气泡1 - 右上方 */
+.logo-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -8%;
+  right: -35%;
+  width: 120rpx;
+  height: 120rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 60%);
+  border-radius: 50%;
+  animation: float 7s ease-in-out infinite 2s;
+  z-index: -1;
+}
+
+/* 小气泡2 - 左下方 */
+.logo-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  left: -40%;
+  width: 90rpx;
+  height: 90rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 65%);
+  border-radius: 50%;
+  animation: float 5s ease-in-out infinite 1s;
+  z-index: -1;
+}
+
+/* 新增小气泡 */
+.logo-area .bubble1 {
+  position: absolute;
+  top: 15%;
+  right: -40%;
+  width: 60rpx;
+  height: 60rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite 0.5s;
+  z-index: 1;
+}
+
+.logo-area .bubble2 {
+  position: absolute;
+  bottom: 10%;
+  right: -30%;
+  width: 40rpx;
+  height: 40rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 75%);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite 3s;
+  z-index: 1;
+}
+
+.logo-area .bubble3 {
+  position: absolute;
+  top: 30%;
+  left: -45%;
+  width: 70rpx;
+  height: 70rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, transparent 65%);
+  border-radius: 50%;
+  animation: pulse 4s ease-in-out infinite 1.5s;
+  z-index: 1;
+}
+
+.logo-area .bubble4 {
+  position: absolute;
+  bottom: 25%;
+  left: -35%;
+  width: 50rpx;
+  height: 50rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite 4s;
+  z-index: 1;
+}
+
+.logo-area .bubble5 {
+  position: absolute;
+  top: 5%;
+  left: -25%;
+  width: 35rpx;
+  height: 35rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 80%);
+  border-radius: 50%;
+  animation: pulse 5s ease-in-out infinite 2.5s;
+  z-index: 1;
+}
+
+.logo-area .bubble6 {
+  position: absolute;
+  bottom: 5%;
+  right: -20%;
+  width: 45rpx;
+  height: 45rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.26) 0%, transparent 68%);
+  border-radius: 50%;
+  animation: float 7s ease-in-out infinite 1s;
+  z-index: 1;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10rpx);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10rpx);
+  }
+}
+
+.title-underline {
+  width: 200rpx;
+  height: 6rpx;
+  background: #ffffff;
+  opacity: 0.9;
+  border-radius: 3rpx;
+  margin: 16rpx auto 0;
+} 

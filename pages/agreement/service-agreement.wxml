@@ -1,0 +1,16 @@
+<!--pages/agreement/service-agreement.wxml-->
+<custom-navbar title="服务协议" showBackButton="{{true}}" />
+
+<scroll-view 
+  class="container agreement-container" 
+  scroll-y="true" 
+  enable-back-to-top="true"
+  style="height: {{scrollViewHeight}}px;"
+>
+  <view class="agreement-content">
+    <text class="title">服务协议</text>
+    <view class="content">
+      <rich-text nodes="{{content}}" />
+    </view>
+  </view>
+</scroll-view> 

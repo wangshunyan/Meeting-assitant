@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": false,
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "pull-refresh": "/components/pull-refresh/pull-refresh",
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  }
+}

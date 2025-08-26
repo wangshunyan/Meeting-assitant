@@ -1,0 +1,137 @@
+<custom-navbar title="车辆分配管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      <!-- 搜索栏 -->
+      <search-bar 
+        placeholder="搜索参会者姓名/手机号/会议名称/交通类型/到达地点"
+        value="{{searchKeyword}}"
+        real-time="{{true}}"
+        debounce-time="{{300}}"
+        bind:search="onSearch"
+      />
+
+      <!-- 车辆分配列表 -->
+      <view class="vehicle-assignment-list" wx:if="{{filteredVehicleAssignmentList.length > 0}}">
+        <view class="vehicle-assignment-card" wx:for="{{filteredVehicleAssignmentList}}" wx:key="id">
+          <!-- 卡片头部 -->
+          <view class="card-header {{item.participantGender === 0 ? 'male-header' : 'female-header'}}">
+            <view class="participant-info">
+              <image class="participant-icon" src="/static/images/icon-user.png" mode="aspectFit"></image>
+              <text class="participant-name">{{item.participantName}}（{{item.participantGenderText}}）</text>
+            </view>
+            <view class="vehicle-info">
+              <view class="vehicle-status {{item.vehicleAssignment === '未分配' ? 'unassigned' : 'assigned'}}">
+                <image class="vehicle-icon" src="/static/images/icon-plate-number.png" mode="aspectFit"></image>
+                {{item.vehicleAssignment}}
+              </view>
+            </view>
+          </view>
+          
+          <!-- 卡片内容 -->
+          <view class="card-content">
+            <!-- 手机号信息 -->
+            <view class="info-section">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-phone.png" mode="aspectFit"></image>
+                <text class="info-text phone-link" bind:tap="makePhoneCall" data-phone="{{item.phone}}">{{item.phone}}</text>
+              </view>
+            </view>
+
+            <!-- 会议信息 -->
+            <view class="info-section">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-meeting.png" mode="aspectFit"></image>
+                <text class="info-text">{{item.conferenceName}}</text>
+              </view>
+            </view>
+
+            <!-- 身份证号 -->
+            <view class="info-section" wx:if="{{item.idCardNumber}}">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-idcard.png" mode="aspectFit"></image>
+                <text class="info-text">{{item.idCardNumber}}</text>
+              </view>
+            </view>
+
+            <!-- 车牌号 -->
+            <view class="info-section" wx:if="{{item.plateNumber && item.plateNumber !== '未分配'}}">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-plate.png" mode="aspectFit"></image>
+                <text class="info-text">{{item.plateNumber}}</text>
+              </view>
+            </view>
+
+            <!-- 分配类型 -->
+            <view class="info-section" wx:if="{{item.assignmentType && item.assignmentType !== '未知'}}">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-tag.png" mode="aspectFit"></image>
+                <text class="info-text">{{item.assignmentType}}</text> 
+              </view>
+            </view>
+
+            <!-- 出行信息区 -->
+            <view class="info-section">
+              <view class="section-title">出行信息</view>
+              <view class="info-row">
+                <view class="info-item">
+                  <image class="info-icon" src="/static/images/icon-travel.png" mode="aspectFit"/>
+                  <view class="info-text">
+                    <text class="info-label">交通类型</text>
+                    <text class="info-value transport-type">{{item.transportType || '--'}}</text>
+                  </view>
+                </view>
+                <view class="info-item">
+                  <image class="info-icon" src="/static/images/icon-flight.png" mode="aspectFit"/>
+                  <view class="info-text">
+                    <text class="info-label">{{item.flightNumberLabel}}</text>
+                    <text class="info-value flight-number">{{item.flightNumber || '--'}}</text>
+                  </view>
+                </view>
+              </view>
+              <view class="info-row">
+                <view class="info-item">
+                  <image class="info-icon" src="/static/images/icon-time.png" mode="aspectFit"/>
+                  <view class="info-text">
+                    <text class="info-label">到达时间</text>
+                    <text class="info-value arrival-time">{{item.arrivalTime || '--'}}</text>
+                  </view>
+                </view>
+                <view class="info-item">
+                  <image class="info-icon" src="/static/images/icon-location.png" mode="aspectFit"/>
+                  <view class="info-text">
+                    <text class="info-label">到达地点</text>
+                    <text class="info-value destination">{{item.destination || '--'}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+
+            <!-- 备注信息 -->
+            <view class="remark-section" wx:if="{{item.remark}}">
+              <view class="remark-content">
+                <text class="remark-text">{{item.remark}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredVehicleAssignmentList.length === 0 && !loading}}">
+        <image class="empty-image" src="/static/images/icon-vehicle-allocation.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无车辆分配信息</text>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh>

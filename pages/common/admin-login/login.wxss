@@ -1,0 +1,203 @@
+/* pages/common/admin-login/login.wxss */
+.admin-login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: linear-gradient(135deg, #f5f7ff 0%, #eef1fb 100%);
+    min-height: 100vh;
+    padding: 40rpx;
+    box-sizing: border-box;
+    padding-top: 12vh;
+  }
+  
+  .welcome-text {
+    text-align: center;
+    margin-bottom: 40rpx;
+  }
+  
+  .welcome-title {
+    font-size: 48rpx;
+    font-weight: 600;
+    color: #4d7bed;
+    margin-bottom: 12rpx;
+    letter-spacing: 2rpx;
+  }
+  
+  .welcome-subtitle {
+    font-size: 32rpx;
+    color: #666;
+    letter-spacing: 1rpx;
+  }
+  
+  .login-form {
+    width: 100%;
+    padding: 50rpx 40rpx;
+    margin-top: 20rpx;
+    position: relative;
+    box-sizing: border-box;
+  }
+  
+  .form-item {
+    margin-bottom: 40rpx;
+    position: relative;
+    width: 100%;
+  }
+  
+  .form-input {
+    height: 100rpx;
+    font-size: 30rpx;
+    width: 100%;
+    color: #333;
+    background-color: #ffffff;
+    border-radius: 40rpx;
+    padding: 0 80rpx 0 30rpx;
+    box-sizing: border-box;
+    box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .placeholder-style {
+    color: #999;
+    font-size: 28rpx;
+  }
+  
+  .password-input-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  
+  .password-toggle {
+    position: absolute;
+    right: 80rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+  
+  .eye-icon {
+    width: 40rpx;
+    height: 40rpx;
+    opacity: 0.8;
+  }
+  
+  .clear-icon {
+    position: absolute;
+    right: 30rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40rpx;
+    height: 40rpx;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .clear-icon.show {
+    opacity: 0.8;
+  }
+  
+  .clear-icon image {
+    width: 40rpx;
+    height: 40rpx;
+  }
+  
+  .login-btn {
+    width: 100%;
+    height: 90rpx;
+    background: linear-gradient(135deg, #4d7bed 0%, #6b94ff 100%) !important;
+    background-color: #4d7bed !important;
+    color: #fff !important;
+    font-size: 32rpx;
+    font-weight: 500;
+    letter-spacing: 4rpx;
+    border-radius: 45rpx;
+    margin-top: 60rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10rpx 20rpx rgba(77, 123, 237, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: none !important;
+    outline: none;
+  }
+  
+  /* 重置微信小程序button的默认样式 */
+  .login-btn::after {
+    border: none !important;
+    background: none !important;
+  }
+  
+  .login-btn[disabled] {
+    background: linear-gradient(135deg, #4d7bed 0%, #6b94ff 100%) !important;
+    background-color: #4d7bed !important;
+    color: #fff !important;
+    box-shadow: 0 10rpx 20rpx rgba(77, 123, 237, 0.2);
+    opacity: 0.8;
+  }
+  
+  .login-btn.loading {
+    background: linear-gradient(135deg, #4d7bed 0%, #6b94ff 100%) !important;
+    background-color: #4d7bed !important;
+    color: #fff !important;
+    animation: buttonPulse 2s ease-in-out infinite;
+  }
+  
+  .btn-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #fff !important;
+  }
+  
+  .loading-icon {
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+    margin-right: 0;
+    width: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .loading-icon.show {
+    opacity: 1;
+    transform: scale(1);
+    margin-right: 20rpx;
+    width: 40rpx;
+  }
+  
+  .spinner {
+    width: 28rpx;
+    height: 28rpx;
+    border: 3rpx solid rgba(255, 255, 255, 0.3);
+    border-top: 3rpx solid #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  .btn-text {
+    transition: all 0.3s ease;
+    color: #fff !important;
+    font-size: 32rpx;
+    font-weight: 500;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  @keyframes buttonPulse {
+    0%, 100% {
+      box-shadow: 0 10rpx 20rpx rgba(77, 123, 237, 0.2), 0 0 0 0 rgba(77, 123, 237, 0.4);
+    }
+    50% {
+      box-shadow: 0 10rpx 20rpx rgba(77, 123, 237, 0.3), 0 0 0 10rpx rgba(77, 123, 237, 0);
+    }
+  }

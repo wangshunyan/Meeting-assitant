@@ -1,0 +1,53 @@
+<custom-navbar title="管理员登录" showBackButton="{{true}}" bind:back="handleBack" />
+<!--pages/common/admin-login/login.wxml-->
+<view class="container admin-login-container">
+  <view class="welcome-text">
+    <view class="welcome-title">欢迎登录</view>
+    <view class="welcome-subtitle">会议助手管理系统</view>
+  </view>
+  <view class="login-form">
+    <view class="form-item">
+      <input type="text" 
+        class="form-input" 
+        placeholder="请输入管理员账号" 
+        value="{{username}}" 
+        bindinput="onUsernameInput"
+      />
+      <view class="clear-icon {{username ? 'show' : ''}}" bindtap="clearUsername">
+        <image src="/static/images/clear.png"></image>
+      </view>
+    </view>
+    
+    <view class="form-item password-input-container">
+      <input 
+        class="form-input" 
+        placeholder="请输入您的密码" 
+        placeholder-class="placeholder-style"
+        value="{{password}}" 
+        password="{{!showPassword}}"
+        bindinput="onPasswordInput"
+      />
+      <view class="password-toggle" bindtap="togglePasswordVisibility">
+        <image class="eye-icon" src="{{showPassword ? '/static/images/eye-open.png' : '/static/images/eye-closed.png'}}"></image>
+      </view>
+      <view class="clear-icon {{password ? 'show' : ''}}" bindtap="clearPassword">
+        <image src="/static/images/clear.png"></image>
+      </view>
+    </view>
+    
+    <button 
+      class="login-btn {{submitting ? 'loading' : ''}}" 
+      bindtap="handleLogin" 
+      disabled="{{submitting}}"
+      plain="{{true}}"
+      type="default"
+    >
+      <view class="btn-content">
+        <view class="loading-icon {{submitting ? 'show' : ''}}">
+          <view class="spinner"></view>
+        </view>
+        <text class="btn-text">{{submitting ? '登录中' : '登录'}}</text>
+      </view>
+    </button>
+  </view>
+</view>

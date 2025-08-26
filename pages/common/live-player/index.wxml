@@ -1,0 +1,65 @@
+<custom-navbar title="{{liveTitle}}" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh" enabled="{{true}}">
+  <view class="player-container">
+    <!-- 直播播放器 -->
+    <view class="player-wrapper">
+      <live-player 
+        id="livePlayer"
+        src="{{playUrl}}" 
+        mode="live"
+        autoplay="{{true}}"
+        muted="{{isMuted}}"
+        orientation="{{isVertical ? 'vertical' : 'horizontal'}}"
+        object-fit="contain"
+        background-mute="{{false}}"
+        min-cache="{{1}}"
+        max-cache="{{3}}"
+        sound-mode="speaker"
+        auto-pause-if-navigate="{{true}}"
+        auto-pause-if-open-native="{{true}}"
+        bindstatechange="onPlayerStateChange"
+        binderror="onPlayerError"
+        bindnetstatus="onNetStatus"
+        class="live-player"
+      />
+      
+      <!-- 播放状态遮罩 -->
+      <view class="player-overlay" wx:if="{{!isPlaying}}">
+        <view class="overlay-content">
+          <text class="overlay-icon">▶</text>
+          <text class="overlay-text">{{overlayText}}</text>
+          <button class="retry-btn" bindtap="retryPlay" wx:if="{{showRetry}}">重试</button>
+        </view>
+      </view>
+    </view>
+
+      <!-- 直播信息卡片 -->
+      <view class="info-card">
+        <view class="card-header">
+          <view class="info-title-wrapper">
+            <text class="info-icon">📺</text>
+            <text class="info-title">{{liveTitle}}</text>
+          </view>
+        </view>
+
+        <view class="card-content"></view>
+      </view>
+
+    <!-- 控制按钮 -->
+    <view class="control-section">
+      <button class="control-btn primary" bindtap="togglePlay">
+        <text class="btn-icon-text">{{isPlaying ? '⏸️' : '▶️'}}</text>
+        {{isPlaying ? '暂停' : '播放'}}
+      </button>
+      <button class="control-btn secondary" bindtap="toggleMute">
+        <text class="btn-icon-text">{{isMuted ? '🔊' : '🔇'}}</text>
+        {{isMuted ? '取消静音' : '静音'}}
+      </button>
+      <button class="control-btn secondary" bindtap="switchOrientation">
+        <text class="btn-icon-text">🔄</text>
+        {{isVertical ? '横屏' : '竖屏'}}
+      </button>
+    </view>
+  </view>
+</pull-refresh>

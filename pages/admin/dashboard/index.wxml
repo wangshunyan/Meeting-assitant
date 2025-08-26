@@ -1,0 +1,42 @@
+<custom-navbar title="管理后台" showBackButton="{{false}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" class="page-scroll-view">
+    <view class="container dashboard-container">
+      <!-- 欢迎区域 -->
+      <view class="welcome-section">
+        <view class="welcome-left">
+          <image src="/static/images/icon-logo.png" style="width: 150rpx; height: 150rpx; display: block; margin-left: 0;" />
+        </view>
+        <view class="welcome-content">
+          <view class="welcome-title">欢迎回来</view>
+          <view class="welcome-subtitle">{{adminInfo.username || '管理员'}}</view>
+          <view class="welcome-divider"></view>
+        </view>
+      </view>
+      <view class="dashboard-divider"></view>
+      <!-- 功能列表 - 单行显示 -->
+      <view class="function-list" wx:if="{{menuList && menuList.length > 0}}">
+        <view class="function-item" wx:for="{{menuList}}" wx:key="id" data-path="{{item.path}}" bindtap="navigateByPath">
+          <view class="function-icon">
+            <image src="{{item.iconPath}}" class="icon-image" />
+          </view>
+          <view class="function-content">
+            <text class="function-title">{{item.title}}</text>
+          </view>
+          <view class="function-arrow">
+            <image src="/static/images/arrow-right.png" class="arrow-icon" />
+          </view>
+        </view>
+      </view>
+      <!-- 空状态 -->
+      <view class="empty-state" wx:else>
+        <image src="/static/images/icon-loading.png" class="empty-icon" />
+        <text class="empty-text">{{loading ? '加载中...' : '暂无功能'}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</pull-refresh>
+
+<!-- 使用公共底部导航栏组件 -->
+<admin-tabbar active="dashboard" /> 

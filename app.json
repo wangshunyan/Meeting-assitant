@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/common/admin-login/login",
+    "pages/agreement/service-agreement",
+    "pages/agreement/privacy-policy",
+    "pages/common/hotel-management/index",
+    "pages/common/accommodation-management/index",
+    "pages/common/vehicle-management/index",
+    "pages/common/vehicle-assignment/index",
+    "pages/common/conference-management/index",
+    "pages/common/map-points-management/index",
+    "pages/common/image-management/index",
+    "pages/common/participant-type-management/index",
+    "pages/common/conference-type-fees-management/index",
+    "pages/common/order-management/index",
+    "pages/common/notification-management/index",
+    "pages/common/live-management/index",
+    "pages/common/live-player/index",
+    "pages/common/change-password/index",
+    "pages/admin/dashboard/index",
+    "pages/admin/profile/index",
+    "pages/common/admin-management/index",
+    "pages/common/user-management/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "会议助手",
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "disableABTest": true
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

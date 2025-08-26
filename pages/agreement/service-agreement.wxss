@@ -1,0 +1,35 @@
+/* pages/agreement/service-agreement.wxss */
+.agreement-container {
+  background-color: #ffffff;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.agreement-content {
+  padding: 40rpx 60rpx 80rpx;
+  min-height: 100%;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 60rpx;
+  display: block;
+}
+
+.content {
+  line-height: 2;
+  font-size: 28rpx;
+  color: #34495e;
+  width: 100%;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.content rich-text {
+  display: block;
+  width: 100%;
+  line-height: 1.8;
+} 

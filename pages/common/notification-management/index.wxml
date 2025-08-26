@@ -1,0 +1,124 @@
+<custom-navbar title="通知管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      <!-- 筛选器 -->
+      <view class="filter-section">
+        <view class="filter-btn" bindtap="showMultiSelector">
+          <image class="filter-search-icon" src="/static/images/icon-search.png" mode="aspectFit"></image>
+          <text class="filter-text">{{filterDisplayText}}</text>
+          <image class="filter-arrow {{showSelector ? 'arrow-up' : 'arrow-down'}}" src="/static/images/arrow-down.png" mode="aspectFit"></image>
+        </view>
+        <view class="clear-btn" bindtap="clearFilters">
+          <text class="clear-text">清空</text>
+        </view>
+      </view>
+
+      <!-- 通知列表 -->
+      <view class="notification-list" wx:if="{{filteredNotificationsList.length > 0}}">
+        <view class="notification-card" wx:for="{{filteredNotificationsList}}" wx:key="index">
+          <!-- 卡片头部 - 通知标题 -->
+          <view class="card-header">
+            <view class="notification-title-wrapper">
+              <image class="notification-icon" src="/static/images/icon-notice.png" mode="aspectFit"></image>
+              <text class="notification-title">{{item.title}}</text>
+            </view>
+          </view>
+          
+          <!-- 卡片内容 -->
+          <view class="card-content">
+            <!-- 用户类型 -->
+            <view class="info-section">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-user-type.png" mode="aspectFit"></image>
+                <text class="info-value">{{item.userTypeName}}</text>
+              </view>
+            </view>
+            
+            <!-- 目标会议 -->
+            <view class="info-section">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-meeting.png" mode="aspectFit"></image>
+                <text class="info-value">{{item.conferenceName}}</text>
+              </view>
+            </view>
+            
+            <!-- 发送时间 -->
+            <view class="info-section">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-time.png" mode="aspectFit"></image>
+                <text class="info-value">{{item.sentAt}}</text>
+              </view>
+            </view>
+            
+            <!-- 通知内容 -->
+            <view class="message-section">
+              <view class="message-content">
+                <text class="message-text {{item.isUrgent ? 'urgent-text' : ''}}">{{item.message}}</text>
+              </view>
+              <!-- 通知图片 -->
+              <view class="message-images" wx:if="{{item.images && item.images.length > 0}}">
+                <view class="image-grid">
+                  <view class="image-item" wx:for="{{item.images}}" wx:key="index" wx:for-item="image">
+                    <image 
+                      class="notification-image" 
+                      src="{{image}}" 
+                      mode="aspectFill"
+                      bindtap="previewImage"
+                      data-current="{{image}}"
+                      data-urls="{{item.images}}"
+                    />
+                  </view>
+                </view>
+              </view>
+              
+              <!-- 新增：通知视频 -->
+              <view class="message-videos" wx:if="{{item.videos && item.videos.length > 0}}">
+                <view class="video-grid">
+                  <view class="video-item" wx:for="{{item.videos}}" wx:key="index" wx:for-item="video">
+                    <!-- 禁止全屏按钮 -->
+                    <video 
+                    class="notification-video" 
+                    src="{{video}}" 
+                    controls 
+                    show-center-play-btn
+                    autoplay="{{false}}"
+                    object-fit="cover"
+                    show-fullscreen-btn="{{false}}"  
+                    bindplay="onVideoPlay"
+                    ></video>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredNotificationsList.length === 0 && !loading}}">
+        <image class="empty-icon" src="/static/images/icon-notice.png" mode="aspectFit"></image>
+        <view class="empty-text">暂无通知信息</view>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh>
+
+<!-- 多级选择器 -->
+<multi-level-selector 
+  show="{{showSelector}}"
+  selector-data="{{selectorData}}"
+  search-placeholder="请选择会议和用户类型"
+  bind:confirm="onSelectorConfirm"
+  bind:cancel="onSelectorCancel"
+/>

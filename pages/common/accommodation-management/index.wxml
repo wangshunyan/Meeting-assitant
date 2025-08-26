@@ -1,0 +1,137 @@
+<custom-navbar title="住宿管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container accommodation-list-container">
+      <!-- 搜索和筛选区域 -->
+      <view class="filter-section">
+        <!-- 筛选网格 -->
+        <view class="filter-grid">
+          <view class="filter-grid-content">
+            <!-- 左侧内容区域 -->
+            <view class="filter-grid-left">
+              <!-- 第一行 -->
+              <view class="filter-grid-row">
+                <view class="filter-grid-item">
+                  <text class="filter-grid-label">选择酒店</text>
+                  <view class="filter-grid-value">
+                    <picker bindchange="onHotelChange" bindcancel="onHotelPickerCancel" bindtouchstart="onHotelPickerOpen" value="{{selectedHotelIndex}}" range="{{hotelOptions}}" range-key="name" class="hotel-picker">
+                      <view class="picker-content">
+                        <text class="grid-picker-text">{{selectedHotelIndex >= 0 ? hotelOptions[selectedHotelIndex].name : '选择酒店'}}</text>
+                        <image class="grid-picker-arrow {{hotelPickerOpen ? 'arrow-up' : 'arrow-down'}}" src="/static/images/arrow-down.png" mode="aspectFit"></image>
+                      </view>
+                    </picker>
+                  </view>
+                </view>
+              </view>
+              
+              <!-- 第二行 -->
+              <view class="filter-grid-row">
+                <view class="filter-grid-item">
+                  <text class="filter-grid-label">参会者</text>
+                  <view class="filter-grid-value">
+                    <input 
+                      class="grid-participant-input" 
+                      type="text" 
+                      placeholder="输入参会者姓名" 
+                      value="{{participantFilter}}"
+                      bindinput="onParticipantFilterInput" 
+                    />
+                  </view>
+                </view>
+              </view>
+              
+              <!-- 第三行 -->
+              <view class="filter-grid-row">
+                <view class="filter-grid-item">
+                  <text class="filter-grid-label">房间号</text>
+                  <view class="filter-grid-value">
+                    <input 
+                      class="grid-room-input" 
+                      type="text" 
+                      placeholder="输入房间号" 
+                      value="{{roomFilter}}"
+                      bindinput="onRoomFilterInput" 
+                    />
+                  </view>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 右侧按钮区域 -->
+            <view class="filter-grid-buttons">
+              <button class="grid-clear-btn" bindtap="clearFilters">
+                <text>清</text>
+                <text>空</text>
+              </button>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 住宿记录列表 -->
+      <view class="accommodation-list-wrapper">
+        <!-- 列表内容 -->
+        <view class="accommodation-list" wx:if="{{filteredAccommodationList.length > 0}}">
+          <view class="accommodation-card" wx:for="{{filteredAccommodationList}}" wx:key="id">
+            <view class="card-header {{item.gender === 1 ? 'female-header' : (item.gender === 0 ? 'male-header' : '')}}">
+              <view class="participant-info">
+                <image class="participant-icon" src="/static/images/icon-user.png" mode="aspectFit"></image>
+                <text class="participant-name">{{item.participantName}}（{{item.genderText}}）</text>
+              </view>
+              <view class="room-info">
+                <image class="room-icon" src="/static/images/icon-room-number.png" mode="aspectFit"></image>
+                <text class="room-number">{{item.roomNumber}}</text>
+              </view>
+            </view>
+            
+            <view class="card-content">
+              <!-- 酒店信息 -->
+              <view class="hotel-section">
+                <view class="hotel-info">
+                  <image class="hotel-icon" src="/static/images/icon-hotel.png" mode="aspectFit"></image>
+                  <text class="hotel-name">{{item.hotelName}}</text>
+                </view>
+              </view>
+              
+              <!-- 身份证号信息 -->
+              <view class="id-card-section">
+                <view class="id-card-info">
+                  <image class="id-card-icon" src="/static/images/icon-idcard.png" mode="aspectFit"></image>
+                  <text class="id-card-label">身份证号</text>
+                  <text class="id-card-value">{{item.maskedIdCard}}</text>
+                </view>
+              </view>
+              
+              <view class="date-row">
+                <view class="date-item">
+                  <text class="date-label">入住时间</text>
+                  <text class="date-value">{{item.checkInDate}}</text>
+                </view>
+                <view class="date-item">
+                  <text class="date-label">退房时间</text>
+                  <text class="date-value">{{item.checkOutDate}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredAccommodationList.length === 0 && !loading}}">
+        <image class="empty-icon" src="/static/images/icon-hotel.png" mode="aspectFit"></image>
+        <view class="empty-text">暂无住宿记录</view>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh> 

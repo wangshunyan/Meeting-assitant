@@ -1,0 +1,213 @@
+<custom-navbar title="用户管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container user-list-container">
+      <!-- 搜索栏 -->
+      <search-bar 
+        placeholder="搜索姓名/手机号/身份证号/会议/人员类型/学校"
+        value="{{searchKeyword}}"
+        real-time="{{true}}"
+        debounce-time="{{300}}"
+        bind:search="onSearch"
+      />
+     
+      <!-- 用户列表 -->
+      <view class="user-list" wx:if="{{filteredUserList.length > 0}}">
+        <view class="user-card" wx:for="{{filteredUserList}}" wx:key="id">
+          <!-- 基本信息区 - 姓名和缴费签到状态 -->
+          <view class="user-header {{item.gender === 0 ? 'male-header' : 'female-header female'}}">
+            <view class="user-basic-info">
+              <view class="name-status-row">
+                <view class="user-name-wrapper">
+                  <image class="user-icon" src="/static/images/icon-user.png" mode="aspectFit"></image>
+                  <text class="user-name">{{item.name}}</text>
+                </view>
+                <!-- 缴费和签到状态 -->
+                <view class="status-badges-inline">
+                  <view class="status-badge {{item.paymentStatus ? 'status-success' : 'status-pending'}}">
+                    {{item.paymentStatus ? '已缴费' : '未缴费'}}
+                  </view>
+                  <view class="status-badge {{item.checkinStatus ? 'status-success' : 'status-pending'}}">
+                    {{item.checkinStatus ? '已签到' : '未签到'}}
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 身份信息区 -->
+          <view class="info-section">
+            <view class="section-title">身份信息</view>
+            <view class="info-row">
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-identity.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">人员类型</text>
+                  <scroll-view scroll-x class="info-value-scroll">
+                    <text class="info-value">{{item.identity || '未知人员类型'}}</text>
+                  </scroll-view>
+                </view>
+              </view>
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-school.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">所属学校</text>
+                  <scroll-view scroll-x class="info-value-scroll">
+                    <text class="info-value">{{item.school}}</text>
+                  </scroll-view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 联系信息区 -->
+          <view class="info-section">
+            <view class="section-title">联系信息</view>
+            <view class="info-row">
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-phone.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">手机号</text>
+                  <text class="info-value phone-link" wx:if="{{item.phone}}" bind:tap="makePhoneCall" data-phone="{{item.phone}}">{{item.phone}}</text>
+                  <text class="info-value" wx:else>--</text>
+                </view>
+              </view>
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-id-card.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">身份证号</text>
+                  <scroll-view scroll-x class="info-value-scroll">
+                    <text class="info-value id-card">{{item.maskedIdCard || '--'}}</text>
+                  </scroll-view>
+                </view>
+              </view>
+            </view>
+            <view class="info-row">
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-province.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">省份</text>
+                  <text class="info-value">{{item.province || '--'}}</text>
+                </view>
+              </view>
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-meeting.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">所属会议</text>
+                  <scroll-view scroll-x class="info-value-scroll">
+                    <text class="info-value conference-name">{{item.conference || '--'}}</text>
+                  </scroll-view>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 用餐信息区 -->
+            <view class="meal-info-section">
+              <view class="section-subtitle">用餐信息</view>
+              <view class="info-row">
+                <view class="info-item">
+                  <image class="info-icon" src="/static/images/icon-dinner.png" mode="aspectFit"/>
+                  <view class="info-text">
+                    <text class="info-label">8月15日晚餐</text>
+                    <text class="info-value {{item.hasPrevDinner ? 'meal-status-yes' : 'meal-status-no'}}">
+                      {{item.hasPrevDinner ? '需要' : '不需要'}}
+                    </text>
+                  </view>
+                </view>
+                <view class="info-item">
+                  <image class="info-icon" src="/static/images/icon-lunch.png" mode="aspectFit"/>
+                  <view class="info-text">
+                    <text class="info-label">8月16日中餐</text>
+                    <text class="info-value {{item.hasLunch ? 'meal-status-yes' : 'meal-status-no'}}">
+                      {{item.hasLunch ? '需要' : '不需要'}}
+                    </text>
+                  </view>
+                </view>
+              </view>
+              <view class="info-row">
+                <view class="info-item">
+                  <image class="info-icon" src="/static/images/icon-dinner.png" mode="aspectFit"/>
+                  <view class="info-text">
+                    <text class="info-label">8月16日晚餐</text>
+                    <text class="info-value {{item.hasDinner ? 'meal-status-yes' : 'meal-status-no'}}">
+                      {{item.hasDinner ? '需要' : '不需要'}}
+                    </text>
+                  </view>
+                </view>
+                <view class="info-item">
+                  <!-- 预留位置，保持布局平衡 -->
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 出行信息区 - 添加航班车次号 -->
+          <view class="info-section">
+            <view class="section-title">出行信息</view>
+            <view class="info-row">
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-travel.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">交通类型</text>
+                  <text class="info-value transport-type">{{item.transportType || '--'}}</text>
+                </view>
+              </view>
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-flight.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">{{item.flightNumberLabel}}</text>
+                  <text class="info-value flight-number">{{item.flightNumber || '--'}}</text>
+                </view>
+              </view>
+            </view>
+            <view class="info-row">
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-time.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">到达时间</text>
+                  <text class="info-value arrival-time">{{item.arrivalTime || '--'}}</text>
+                </view>
+              </view>
+              <view class="info-item">
+                <image class="info-icon" src="/static/images/icon-location.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-label">到达地点</text>
+                  <text class="info-value destination">{{item.destination || '--'}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 备注信息区 -->
+          <view class="info-section" wx:if="{{item.notes}}">
+            <view class="section-title">备注信息</view>
+            <view class="info-row">
+              <view class="info-item full-width">
+                <image class="info-icon" src="/static/images/icon-notes.png" mode="aspectFit"/>
+                <view class="info-text">
+                  <text class="info-value notes">{{item.notes}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredUserList.length === 0 && !loading}}">
+        <image class="empty-image" src="/static/images/icon-empty-staff.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无用户数据</text>
+      </view>
+      
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh>

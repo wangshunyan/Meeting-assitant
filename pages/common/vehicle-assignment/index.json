@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "车辆分配管理",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar",
+    "pagination": "/components/pagination/pagination",
+    "search-bar": "/components/search-bar/search-bar",
+    "pull-refresh": "/components/pull-refresh/pull-refresh"
+  }
+} 

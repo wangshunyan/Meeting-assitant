@@ -1,0 +1,59 @@
+<custom-navbar title="用户类型管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      <!-- 搜索栏 -->
+      <search-bar 
+        placeholder="搜索用户类型"
+        value="{{searchKeyword}}"
+        real-time="{{true}}"
+        debounce-time="{{300}}"
+        bind:search="onSearch"
+      />
+
+      <!-- 用户类型列表 -->
+      <view class="type-list" wx:if="{{filteredParticipantTypeList.length > 0}}">
+        <view class="type-card" wx:for="{{filteredParticipantTypeList}}" wx:key="typeName">
+          <!-- 卡片头部 -->
+          <view class="card-header">
+            <view class="type-title-wrapper">
+              <image class="type-icon" src="/static/images/icon-user-type.png" mode="aspectFit"></image>
+              <text class="type-title">{{item.typeName}}</text>
+            </view>
+          </view>
+          
+           <!-- 卡片内容 -->
+           <view class="card-content">
+             <!-- 描述信息 -->
+             <view class="description-section" wx:if="{{item.description}}">
+               <view class="description-content">
+                 <text class="description-text">{{item.description}}</text>
+               </view>
+             </view>
+             
+             <!-- 无描述提示 -->
+             <view class="no-description" wx:else>
+               <text class="no-description-text">暂无描述</text>
+             </view>
+           </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredParticipantTypeList.length === 0 && !loading}}">
+        <image class="empty-icon" src="/static/images/icon-user.png" mode="aspectFit"></image>
+        <view class="empty-text">暂无用户类型信息</view>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh> 

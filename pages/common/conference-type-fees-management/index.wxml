@@ -1,0 +1,63 @@
+<custom-navbar title="用户类型收费管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      <!-- 搜索栏 -->
+      <search-bar 
+        placeholder="搜索会议名称/用户类型"
+        value="{{searchKeyword}}"
+        real-time="{{true}}"
+        debounce-time="{{300}}"
+        bind:search="onSearch"
+      />
+
+      <!-- 收费列表 -->
+      <view class="fees-list" wx:if="{{filteredConferenceTypeFeesList.length > 0}}">
+        <view class="fees-card" wx:for="{{filteredConferenceTypeFeesList}}" wx:key="index">
+          <!-- 卡片头部 -->
+          <view class="card-header">
+            <view class="conference-title-wrapper">
+              <image class="conference-icon" src="/static/images/icon-meeting.png" mode="aspectFit"></image>
+              <text class="conference-title">{{item.conferenceName}}</text>
+            </view>
+          </view>
+          
+          <!-- 卡片内容 -->
+          <view class="card-content">
+            <!-- 用户类型信息 -->
+            <view class="info-section">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-user-type.png" mode="aspectFit"></image>
+                <text class="info-value">{{item.typeName}}</text>
+              </view>
+            </view>
+            
+            <!-- 费用信息 -->
+            <view class="info-section">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-payment.png" mode="aspectFit"></image>
+                <text class="info-value fee-amount">¥{{item.feeAmount}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredConferenceTypeFeesList.length === 0 && !loading}}">
+        <image class="empty-icon" src="/static/images/icon-payment.png" mode="aspectFit"></image>
+        <view class="empty-text">暂无收费信息</view>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh> 

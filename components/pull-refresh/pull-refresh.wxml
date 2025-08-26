@@ -1,0 +1,37 @@
+<view class="pull-refresh-container">
+  <!-- 下拉刷新指示器 -->
+  <view 
+    class="pull-refresh-indicator {{isRefreshing ? 'refreshing' : ''}} {{canTrigger ? 'can-trigger' : ''}}" 
+    style="height: {{pullHeight}}px; opacity: {{pullHeight > 10 ? 1 : pullHeight / 10}};"
+    animation="{{animationData}}"
+  >
+    <!-- 加载动画：三个点 -->
+    <view class="loading-dots" wx:if="{{pullHeight > 10}}">
+      <view class="dot" style="transform: scale({{dotScale}})"></view>
+      <view class="dot" style="transform: scale({{dotScale}}); animation-delay: 0.1s"></view>
+      <view class="dot" style="transform: scale({{dotScale}}); animation-delay: 0.2s"></view>
+    </view>
+    
+    <!-- 下拉提示文字 -->
+    <view class="pull-hint" wx:if="{{pullHeight > 30 && !isRefreshing}}">
+      <text wx:if="{{!canTrigger}}">下拉刷新</text>
+      <text wx:if="{{canTrigger}}">松开刷新</text>
+    </view>
+    
+    <!-- 刷新中提示 -->
+    <view class="refresh-hint" wx:if="{{isRefreshing}}">
+      <text>正在刷新...</text>
+    </view>
+  </view>
+  
+  <!-- 页面内容容器 -->
+  <view 
+    class="pull-refresh-content"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  >
+    <slot></slot>
+  </view>
+</view> 

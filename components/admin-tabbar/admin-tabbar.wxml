@@ -1,0 +1,11 @@
+<!-- 管理员底部导航栏组件 -->
+<view class="bottom-tabbar">
+  <view class="tab-item {{active === 'dashboard' ? 'active' : ''}}" bindtap="switchTab" data-tab="dashboard">
+    <image src="/static/images/icon-home.png" mode="aspectFit" class="tab-icon"></image>
+    <text class="tab-text">首页</text>
+  </view>
+  <view class="tab-item {{active === 'profile' ? 'active' : ''}}" bindtap="switchTab" data-tab="profile">
+    <image src="/static/images/icon-user.png" mode="aspectFit" class="tab-icon"></image>
+    <text class="tab-text">我的</text>
+  </view>
+</view> 

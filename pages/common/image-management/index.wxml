@@ -1,0 +1,68 @@
+<custom-navbar title="直播图片管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      <!-- 筛选器 -->
+      <view class="filter-section">
+        <picker class="filter-picker" range="{{conferencesList}}" 
+                range-key="name" 
+                bindchange="onConferenceSelect" 
+                bindcancel="onConferenceSelectorCancel"
+                bindtouchstart="onConferencePickerOpen">
+          <view class="filter-btn">
+            <image class="filter-icon" src="/static/images/icon-search.png" mode="aspectFit"></image>
+            <text class="filter-text">{{selectedConferenceName}}</text>
+            <image class="filter-arrow {{conferencePickerOpen ? 'arrow-up' : 'arrow-down'}}" src="/static/images/arrow-down.png" mode="aspectFit"></image>
+          </view>
+        </picker>
+        <view class="clear-btn" bindtap="clearFilters">
+          <text class="clear-text">清空</text>
+        </view>
+      </view>
+
+      <!-- 保存提示 -->
+      <view class="save-hint">
+        <text>提示：长按图片可保存到相册</text>
+      </view>
+
+      <!-- 图片列表 -->
+      <view class="images-list" wx:if="{{filteredImagesList.length > 0}}">
+        <view class="image-card" wx:for="{{filteredImagesList}}" wx:key="id">
+          <!-- 卡片头部 - 会议名称 -->
+          <view class="card-header">
+            <view class="conference-name-wrapper">
+              <image class="conference-icon" src="/static/images/icon-meeting.png" mode="aspectFit"></image>
+              <text class="conference-name">{{item.conferenceName}}</text>
+            </view>
+          </view>
+          
+          <!-- 图片内容 -->
+          <view class="card-content">
+            <view class="image-wrapper" bindtap="onImageTap" data-image-path="{{item.imagePath}}">
+              <image class="conference-image" src="{{item.imagePath}}" mode="aspectFill" lazy-load="{{true}}" show-menu-by-longpress="{{true}}"></image>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredImagesList.length === 0 && !loading}}">
+        <image class="empty-icon" src="/static/images/icon-picture.png" mode="aspectFit"></image>
+        <view class="empty-text">暂无图片信息</view>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        wx:if="{{filteredImagesList.length > 0}}"
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh>
+
+ 

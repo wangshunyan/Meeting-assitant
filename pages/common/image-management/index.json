@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "直播图片管理",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar",
+    "pull-refresh": "/components/pull-refresh/pull-refresh",
+    "pagination": "/components/pagination/pagination"
+  }
+} 

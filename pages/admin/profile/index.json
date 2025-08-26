@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "disableSwipeBack": true,
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar",
+    "admin-tabbar": "/components/admin-tabbar/admin-tabbar"
+  }
+} 

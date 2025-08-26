@@ -1,0 +1,405 @@
+/* pages/common/user-management/index.wxss */
+/* 整体页面和容器 */
+page {
+    background-color: #f6f7fb;
+  }
+  
+  .page-scroll-view {
+    height: 100%;
+    background-color: #f6f7fb;
+  }
+  
+  /* 下拉刷新容器适配 */
+  pull-refresh {
+    height: calc(100vh - 88rpx);
+    display: block;
+  }
+  
+  .user-list-container {
+    padding: 30rpx;
+    padding-bottom: 100rpx;
+    background-color: #f5f7fa;
+  }
+  
+  /* 用户卡片 */
+  .user-list {
+    width: 100%;
+  }
+  
+  .user-card {
+    background-color: #fff;
+    border-radius: 16rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+  
+/* 卡片头部 */
+.user-header {
+  padding: 16rpx 24rpx;
+  color: #fff;
+  border-bottom: 1rpx solid #e8f4fd;
+}
+
+/* 男生背景 */
+.user-header.male-header {
+  background-color: #e0f0ff;
+}
+
+/* 女生背景 */
+.user-header.female-header {
+  background-color: #ffebf5;
+}
+
+.user-basic-info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.name-status-row { 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.user-name-wrapper { display: flex; align-items: center; overflow: hidden; }
+  
+  .user-icon {
+    width: 28rpx;
+    height: 28rpx;
+    margin-right: 8rpx;
+    opacity: 0.8;
+    flex-shrink: 0;
+  }
+  
+  .user-name { font-size: 34rpx; font-weight: 700; color: #333; max-width: 560rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  
+  .name-long {
+    font-size: 30rpx !important;
+  }
+  
+.status-badges-inline { 
+  display: flex; 
+  flex-wrap: wrap;
+  align-items: center;
+  margin-left: 10rpx;
+}
+  
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-bottom: 8rpx;
+  }
+  
+  .status-row:last-child {
+    margin-bottom: 0;
+  }
+  
+  .status-badge {
+    font-size: 22rpx;
+    padding: 6rpx 12rpx;
+    border-radius: 6rpx;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 140rpx;
+    text-align: center;
+    margin-right: 12rpx; /* 使用右边距实现横向间距，避免换行首项缩进 */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .status-badge:first-child {
+    margin-left: 0;
+  }
+  
+  .status-badge.status-success {
+    background-color: #52c41a;
+    color: #fff;
+  }
+  
+  .status-badge.status-pending {
+    background-color: #faad14;
+    color: #fff;
+  }
+  
+  .status-badge.status-unknown {
+    background-color: #d9d9d9;
+    color: #666;
+  }
+  
+/* 信息区块 */
+.info-section {
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background-color: #fff;
+}
+
+.info-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #4a90e2;
+}
+
+.section-subtitle {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin: 20rpx 0 16rpx;
+  padding-left: 12rpx;
+  border-left: 6rpx solid #4a90e2; /* 改为与其他信息相同的蓝色 */
+}
+
+.meal-info-section {
+  margin-top: 16rpx;
+  padding-top: 10rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+/* 用餐状态样式 */
+.meal-status-yes {
+  color: #52c41a !important;
+  font-weight: 500;
+}
+
+.meal-status-no {
+  color: #faad14 !important;
+  font-weight: 500;
+}
+
+/* 缩小用餐信息标签与状态间的间隔 */
+.meal-info-section .info-label {
+  margin-bottom: 0rpx; /* 进一步减小标签与状态间距 */
+  font-size: 24rpx;
+  line-height: 1.05; /* 收紧行高 */
+}
+
+/* 优化用餐信息区域的样式 */
+.meal-info-section {
+  margin-top: 16rpx;
+  padding-top: 6rpx; /* 收紧上内边距 */
+  border-top: 1rpx dashed #eee;
+}
+
+.meal-info-section .info-row {
+  margin-bottom: 12rpx; /* 进一步减小行间距 */
+}
+
+.meal-info-section .info-row:last-child {
+  margin-bottom: 0;
+}
+
+/* 收紧用餐信息项的最小高度与图标对齐 */
+.meal-info-section .info-item {
+  min-height: 44rpx; /* 再次降低最小高度 */
+}
+
+.meal-info-section .info-icon {
+  margin-top: 0rpx;
+}
+
+/* 收紧状态文字行高 */
+.meal-info-section .info-value {
+  line-height: 1.05; /* 收紧状态文字行高 */
+  font-size: 24rpx; /* 状态文字略微变小以更紧凑 */
+}
+
+/* 调整缴费和签到框的宽度 */
+.status-badges-inline .status-badge {
+  min-width: auto; /* 移除最小宽度限制 */
+  padding: 6rpx 16rpx; /* 调整内边距 */
+}
+  
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+  }
+  
+  .info-row:last-child {
+    margin-bottom: 0;
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    width: 48%;
+    min-height: 60rpx;
+  }
+  
+  .info-icon {
+    width: 28rpx;
+    height: 28rpx;
+    margin-right: 12rpx;
+    margin-top: 2rpx;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+  
+  .info-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .info-label {
+    font-size: 24rpx;
+    color: #888;
+    margin-bottom: 4rpx;
+    line-height: 1.2;
+  }
+  
+  .info-value {
+    font-size: 26rpx;
+    color: #333;
+    line-height: 1.3;
+    word-break: break-all;
+    font-weight: 500;
+    white-space: nowrap; /* 确保文本不换行，配合 scroll-view */
+  }
+  
+  /* 特殊样式 */
+  .info-value.id-card {
+    font-weight: 500;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .info-value.conference-name {
+    color: #1890ff;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* 手机号链接样式 */
+  .phone-link {
+    color: #1890ff !important;
+    cursor: pointer;
+  }
+  
+  .info-value.transport-type {
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .info-value.flight-number {
+    font-weight: 500;
+    color: #1890ff;
+  }
+  
+  .info-value.arrival-time {
+    font-size: 26rpx;
+    color: #52c41a;
+    font-weight: 500;
+  }
+  
+  .info-value.destination {
+    color: #fa541c;
+    font-weight: 500;
+  }
+  
+  /* 可横向滚动的值区域，防止内容溢出 */
+  .info-value-scroll {
+    flex: 1;
+    min-height: 32rpx;
+    max-width: 260rpx; /* 限制最大宽度，防止溢出 */
+  }
+  
+  /* 空状态 */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100rpx 40rpx;
+    text-align: center;
+  }
+  
+  .empty-image {
+    width: 120rpx;
+    height: 120rpx;
+    opacity: 0.6;
+    margin-bottom: 24rpx;
+  }
+  
+  .empty-text {
+    font-size: 28rpx;
+    color: #999;
+  }
+  
+  /* 加载状态 */
+  .loading-more {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40rpx 0;
+  }
+  
+  .loading-dot {
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 50%;
+    background-color: #1890ff;
+    margin: 0 4rpx;
+  }
+  
+  .load-end {
+    text-align: center;
+    font-size: 26rpx;
+    color: #999;
+    padding: 40rpx 0;
+  }
+  
+  /* 完整宽度信息项 */
+  .info-item.full-width {
+    width: 100% !important;
+  }
+  
+  /* 备注信息样式 */
+  .info-value.notes {
+    white-space: normal;
+    line-height: 1.5;
+    background-color: #f9f9f9;
+    padding: 16rpx;
+    border-radius: 8rpx;
+    margin-top: 8rpx;
+  }
+  
+/* 响应式调整 */
+@media (max-width: 400rpx) {
+  .name-status-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .status-badges-inline {
+    margin-top: 10rpx;
+    margin-left: 0;
+  }
+  
+  .info-row {
+    flex-direction: column;
+  }
+  
+  .info-item {
+    width: 100% !important;
+    margin-bottom: 20rpx;
+  }
+}

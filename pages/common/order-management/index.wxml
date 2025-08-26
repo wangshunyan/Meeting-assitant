@@ -1,0 +1,71 @@
+<custom-navbar title="订单管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      <!-- 搜索栏 -->
+      <search-bar 
+        placeholder="搜索订单号、支付状态、用户姓名或税号"
+        value="{{searchKeyword}}"
+        real-time="{{true}}"
+        debounce-time="{{300}}"
+        bind:search="onSearch"
+      />
+
+      <!-- 订单列表 -->
+      <view class="order-list" wx:if="{{filteredOrdersList.length > 0}}">
+        <view class="order-card" wx:for="{{filteredOrdersList}}" wx:key="index">
+          <!-- 卡片头部 -->
+          <view class="card-header">
+            <view class="order-title-wrapper">
+              <image class="order-icon" src="/static/images/icon-order-number.png" mode="aspectFit"></image>
+              <text class="order-title">{{item.orderId}}</text>
+            </view>
+            <view class="payment-status {{item.paymentStatus === '已支付' ? 'status-paid' : 'status-unpaid'}}">
+              {{item.paymentStatus}}
+            </view>
+          </view>
+          
+          <!-- 卡片内容 -->
+          <view class="card-content">
+            <!-- 缴费金额信息 -->
+            <view class="info-section">
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-payment.png" mode="aspectFit"></image>
+                <text class="info-value fee-amount">¥{{item.paymentAmount}}</text>
+              </view>
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-time.png" mode="aspectFit"></image>
+                <text class="info-value">{{item.paymentTime || '无'}}</text>
+              </view>
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-user.png" mode="aspectFit"></image>
+                <text class="info-value">{{item.fullName || '无'}}</text>
+              </view>
+              <view class="info-row">
+                <image class="info-icon" src="/static/images/icon-tax.png" mode="aspectFit"></image>
+                <text class="info-label">税号：</text>
+                <text class="info-value">{{item.taxIdNumber || '无'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredOrdersList.length === 0 && !loading}}">
+        <image class="empty-icon" src="/static/images/icon-order-number.png" mode="aspectFit"></image>
+        <view class="empty-text">暂无订单信息</view>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh>

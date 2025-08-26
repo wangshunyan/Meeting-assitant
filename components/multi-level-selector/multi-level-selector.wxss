@@ -1,0 +1,211 @@
+/* 多级选择器容器 */
+.multi-level-selector {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.multi-level-selector.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 遮罩层 */
+.selector-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 选择器内容 */
+.selector-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+  max-width: 700rpx;
+  max-height: 85vh;
+  background-color: #fff;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.multi-level-selector.show .selector-content {
+  transform: translate(-50%, -50%);
+}
+
+/* 头部 */
+.selector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  flex-shrink: 0;
+  background-color: #fff;
+}
+
+.selector-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.cancel-btn {
+  font-size: 28rpx;
+  color: #666;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  background-color: #f5f7fa;
+  border: 1rpx solid #e4e7ed;
+  transition: all 0.2s;
+}
+
+.cancel-btn:active {
+  background-color: #e4e7ed;
+  transform: scale(0.95);
+}
+
+/* 选择器主体 */
+.selector-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 500rpx;
+  max-height: 600rpx;
+}
+
+/* 选择器列 */
+.selector-column {
+  display: flex;
+  flex-direction: column;
+  border-right: 1rpx solid #f0f0f0;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+/* 会议列表占65%，用户类型占35% */
+.selector-column:first-child {
+  flex: 0.65;
+}
+
+.selector-column:last-child {
+  flex: 0.35;
+  border-right: none;
+}
+
+.column-title {
+  padding: 24rpx 20rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  background-color: #f8f9fc;
+  border-bottom: 1rpx solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+/* 选项列表 */
+.option-list {
+  flex: 1;
+  height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* iOS平滑滚动 */
+}
+
+/* 针对scroll-view的额外样式 */
+scroll-view.option-list {
+  height: 100%;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  transition: all 0.2s;
+  background-color: #fff;
+  min-height: 80rpx;
+  box-sizing: border-box;
+}
+
+.option-item:last-child {
+  border-bottom: none;
+}
+
+.option-item:active {
+  background-color: #f0f0f0;
+}
+
+/* 会议选中状态（激活态，用于显示对应的用户类型） */
+.option-item.active {
+  background-color: #e8f4fd;
+  border-left: 4rpx solid #409eff;
+}
+
+/* 用户类型选中状态（最终选择） */
+.option-item.selected {
+  background-color: #f0f9ff;
+  border-left: 4rpx solid #10b981;
+}
+
+.option-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.4;
+  flex: 1;
+  font-weight: 500;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+
+.option-item.active .option-text {
+  color: #409eff;
+  font-weight: 600;
+}
+
+.option-item.selected .option-text {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.option-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.arrow-icon {
+  font-size: 32rpx;
+  color: #c0c4cc;
+  font-weight: 300;
+  transform: rotate(0deg);
+  transition: transform 0.2s;
+}
+
+.option-item.active .arrow-icon {
+  color: #409eff;
+} 

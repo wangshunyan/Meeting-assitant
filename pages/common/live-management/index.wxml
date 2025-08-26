@@ -1,0 +1,129 @@
+<custom-navbar title="直播列表" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      <!-- 搜索栏 -->
+      <search-bar 
+        placeholder="搜索直播场次标题" 
+        value="{{searchKeyword}}"
+        bind:input="onSearchInput"
+        bind:search="onSearch">
+      </search-bar>
+
+      <!-- 直播列表 -->
+      <view class="live-list" wx:if="{{filteredList.length > 0}}">
+        <view class="live-card" wx:for="{{filteredList}}" wx:key="id" bindtap="showWatchConfirm" data-item="{{item}}">
+          <!-- 卡片头部（对齐版） -->
+          <view class="card-header">
+            <view class="aligned-row">
+              <view class="icon-cell">
+                <text class="icon-emoji">📺</text>
+              </view>
+              <view class="text-cell">
+                <text class="live-title">{{item.title}}</text>
+              </view>
+              <view class="status-badge {{item.status === '预设/未启用' ? 'status-not-started' : item.status === '直播中' ? 'status-live' : 'status-ended'}}">
+                {{item.status}}
+              </view>
+            </view>
+          </view>
+          
+          <!-- 卡片内容 -->
+          <view class="card-content">
+            <!-- 关联会议（对齐版） -->
+            <view class="info-section">
+              <view class="aligned-row">
+                <view class="icon-cell">
+                  <image class="icon-image" src="{{item.imgUrl}}" mode="aspectFit"></image>
+                </view>
+                <view class="text-cell">
+                  <text class="row-text">{{item.conferenceName || '未关联'}}</text>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 直播流名称（对齐版） -->
+            <view class="info-section" wx:if="{{item.streamName}}">
+              <view class="aligned-row">
+                <view class="icon-cell">
+                  <text class="icon-emoji">🎬</text>
+                </view>
+                <view class="text-cell">
+                  <text class="row-text">{{item.streamName}}</text>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 观看人数（对齐版） -->
+            <view class="info-section" wx:if="{{item.viewerCount !== undefined}}">
+              <view class="aligned-row">
+                <view class="icon-cell">
+                  <text class="icon-emoji">👁️</text>
+                </view>
+                <view class="text-cell">
+                  <text class="row-text">观看人数：{{item.viewerCount}}</text>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 直播地址 -->
+            <view class="url-section" wx:if="{{item.playUrl}}">
+              <text class="url-label">直播地址：</text>
+              <text class="url-value">{{item.playUrl}}</text>
+            </view>
+            
+            <!-- 描述信息 -->
+            <view class="description-section" wx:if="{{item.description}}">
+              <text class="description-text">{{item.description}}</text>
+            </view>
+          </view>
+          
+          <!-- 禁止观看提示 -->
+          <view class="restriction-section" wx:if="{{item.blockedDisplay && item.blockedDisplay !== '无'}}">
+            <view class="restriction-tip">
+              <text class="restriction-icon-text">🚫</text>
+              <text class="restriction-text">{{item.blockedDisplay}}禁止观看</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredList.length === 0 && !loading}}">
+        <text class="empty-icon-text">📺</text>
+        <view class="empty-text">暂无直播数据</view>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh>
+
+<!-- 观看确认弹窗 -->
+<view class="modal-overlay" wx:if="{{showWatchModal}}" bindtap="hideWatchConfirm">
+  <view class="modal-content" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">观看直播</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-text">确定要观看"{{selectedItem.title}}"吗？</text>
+      <view class="modal-status" wx:if="{{selectedItem.status !== '直播中'}}">
+        <text class="status-text {{selectedItem.status === '预设/未启用' ? 'status-waiting' : 'status-ended'}}">
+          {{selectedItem.status === '预设/未启用' ? '直播尚未开始' : '直播已结束'}}
+        </text>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-btn cancel" bindtap="hideWatchConfirm">取消</button>
+      <button class="modal-btn confirm" bindtap="confirmWatch" wx:if="{{selectedItem.status === '直播中'}}">观看</button>
+    </view>
+  </view>
+</view>

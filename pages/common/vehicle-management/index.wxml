@@ -1,0 +1,82 @@
+<custom-navbar title="车辆管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" bind:refresh="onPullDownRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      <!-- 搜索栏 -->
+      <search-bar 
+        placeholder="搜索车牌号/司机姓名/手机号"
+        value="{{searchKeyword}}"
+        real-time="{{true}}"
+        debounce-time="{{300}}"
+        bind:search="onSearch"
+      />
+
+      <!-- 车辆列表 -->
+      <view class="vehicle-list-wrapper">
+        <view class="vehicle-list" wx:if="{{filteredVehicleList.length > 0}}">
+          <view class="vehicle-card" wx:for="{{filteredVehicleList}}" wx:key="id">
+            <!-- 卡片头部 -->
+            <view class="card-header">
+              <view class="vehicle-name-wrapper">
+                <image class="vehicle-icon" src="/static/images/icon-plate-number.png" mode="aspectFit"></image>
+                <text class="vehicle-name">{{item.licensePlate}}</text>
+              </view>
+            </view>
+            
+            <!-- 卡片内容 -->
+            <view class="card-content">
+              <!-- 车辆类型和载客量 -->
+              <view class="info-section">
+                <view class="info-row">
+                  <image class="info-icon" src="/static/images/icon-vehicle-allocation.png" mode="aspectFit"></image>
+                  <text class="info-text">{{item.vehicleType}} · {{item.capacity}}人</text>
+                </view>
+              </view>
+              
+              <!-- 司机信息 -->
+              <view class="info-section">
+                <view class="info-row">
+                  <image class="info-icon" src="/static/images/icon-user.png" mode="aspectFit"></image>
+                  <text class="info-text">{{item.driverName}}</text>
+                </view>
+              </view>
+              
+              <!-- 联系电话 -->
+              <view class="info-section">
+                <view class="info-row">
+                  <image class="info-icon" src="/static/images/icon-phone.png" mode="aspectFit"></image>
+                  <text class="info-text phone phone-link" bind:tap="makePhoneCall" data-phone="{{item.driverPhone}}">{{item.driverPhone}}</text>
+                </view>
+              </view>
+              
+              <!-- 备注信息 -->
+              <view class="remark-section" wx:if="{{item.remark}}">
+                <view class="remark-content">
+                  <text class="remark-text">{{item.remark}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredVehicleList.length === 0}}">
+        <image class="empty-image" src="/static/images/icon-travel.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无车辆信息</text>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+    </view>
+  </scroll-view>
+</pull-refresh>
+
+ 

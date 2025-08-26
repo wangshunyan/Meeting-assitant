@@ -1,0 +1,37 @@
+<!-- 分页组件 -->
+<view class="pagination-wrapper" wx:if="{{totalCount > 0 || totalPages > 0}}">
+  <!-- 分页信息 -->
+  <view class="pagination-info" wx:if="{{showInfo && totalCount > 0}}">
+    <text>共 {{totalCount}} 条，第 {{currentPage}}/{{totalPages}} 页</text>
+  </view>
+  
+  <!-- 分页控件 -->
+  <view class="pagination-controls" wx:if="{{totalPages >= 1}}">
+    <!-- 上一页按钮 -->
+    <view class="pagination-control-item">
+      <view wx:if="{{totalPages >= 1}}" class="page-btn {{currentPage <= 1 ? 'disabled' : ''}}" bindtap="onPreviousPage">
+        <text>‹</text>
+      </view>
+    </view>
+    
+    <!-- 页码 -->
+    <view class="pagination-control-item">
+      <view class="page-numbers">
+        <block wx:for="{{visiblePages}}" wx:key="index">
+          <view class="page-number {{item.type === 'ellipsis' ? 'ellipsis' : ''}} {{currentPage === item.page ? 'active' : ''}}" 
+                bindtap="{{item.type === 'number' && totalPages > 1 ? 'onGoToPage' : ''}}" 
+                data-page="{{item.page}}">
+            {{item.page}}
+          </view>
+        </block>
+      </view>
+    </view>
+    
+    <!-- 下一页按钮 -->
+    <view class="pagination-control-item">
+      <view wx:if="{{totalPages >= 1}}" class="page-btn {{currentPage >= totalPages ? 'disabled' : ''}}" bindtap="onNextPage">
+        <text>›</text>
+      </view>
+    </view>
+  </view>
+</view> 

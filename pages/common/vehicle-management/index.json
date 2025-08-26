@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "车辆管理",
+  "enablePullDownRefresh": false,
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar",
+    "pagination": "/components/pagination/pagination",
+    "search-bar": "/components/search-bar/search-bar",
+    "pull-refresh": "/components/pull-refresh/pull-refresh"
+  }
+} 

@@ -1,0 +1,51 @@
+<view class="multi-level-selector {{show ? 'show' : ''}}" wx:if="{{show}}">
+  <view class="selector-mask" bindtap="onCancel"></view>
+  <view class="selector-content">
+    <!-- 头部 -->
+    <view class="selector-header">
+      <text class="selector-title">请选择会议和用户类型</text>
+      <view class="header-actions">
+        <text class="cancel-btn" bindtap="onCancel">取消</text>
+      </view>
+    </view>
+
+    <!-- 选择区域 -->
+    <view class="selector-body">
+      <!-- 会议列表 -->
+      <view class="selector-column">
+        <view class="column-title">会议列表</view>
+        <scroll-view scroll-y="true" class="option-list">
+          <view 
+            wx:for="{{selectorData}}" 
+            wx:key="conferenceId"
+            class="option-item {{currentConferenceId === item.conferenceId ? 'active' : ''}}"
+            data-conference="{{item}}"
+            bindtap="onConferenceSelect"
+          >
+            <text class="option-text">{{item.conferenceName}}</text>
+            <view class="option-arrow">
+              <text class="arrow-icon">›</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 用户类型列表 -->
+      <view class="selector-column">
+        <view class="column-title">用户类型</view>
+        <scroll-view scroll-y="true" class="option-list">
+          <view 
+            wx:for="{{currentParticipantTypes}}" 
+            wx:key="typeId"
+            class="option-item {{isTypeSelected(item.typeId) ? 'selected' : ''}}"
+            data-type="{{item}}"
+            data-conference-id="{{currentConferenceId}}"
+            bindtap="onTypeSelect"
+          >
+            <text class="option-text">{{item.typeName}}</text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</view> 

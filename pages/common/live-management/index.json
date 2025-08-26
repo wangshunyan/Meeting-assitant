@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "直播管理",
+  "enablePullDownRefresh": false,
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar",
+    "search-bar": "/components/search-bar/search-bar",
+    "pagination": "/components/pagination/pagination",
+    "pull-refresh": "/components/pull-refresh/pull-refresh"
+  }
+}

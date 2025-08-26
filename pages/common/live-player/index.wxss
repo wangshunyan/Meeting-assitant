@@ -1,0 +1,265 @@
+/* 页面容器 */
+page {
+  background-color: #f6f7fb;
+}
+
+.player-container {
+  min-height: calc(100vh - 88rpx);
+  background-color: #f6f7fb;
+  padding: 30rpx;
+  padding-bottom: 120rpx;
+  box-sizing: border-box;
+}
+
+/* 播放器容器 */
+.player-wrapper {
+  position: relative;
+  background: #000;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.15);
+  /* 兼容低版本基础库：当不支持 aspect-ratio 时使用显式高度，避免真机无播放器画面 */
+  height: 420rpx;
+  aspect-ratio: 16/9;
+}
+
+.live-player {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}
+
+/* 播放状态遮罩 */
+.player-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: 16rpx;
+}
+
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.overlay-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.8;
+}
+
+.overlay-text {
+  font-size: 32rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  animation: loading 1.5s infinite;
+}
+
+.retry-btn {
+  padding: 20rpx 40rpx;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 25rpx;
+  font-size: 28rpx;
+}
+
+.retry-btn:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 信息卡片 */
+.info-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* 卡片头部 */
+.card-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  background-color: #f8f9fc;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-title-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.info-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+  line-height: 1;
+}
+
+.info-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.4;
+}
+
+/* 卡片内容 */
+.card-content {
+  padding: 0;
+}
+
+/* 信息区块 */
+.info-section {
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-section:last-child {
+  border-bottom: none;
+}
+
+/* 信息行 */
+.info-row {
+  display: flex;
+  align-items: center;
+  min-height: 56rpx;
+}
+
+.detail-icon-text {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  line-height: 1;
+}
+
+.info-value {
+  font-size: 30rpx;
+  color: #374151;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* URL信息区域 */
+.url-section {
+  padding: 20rpx 30rpx;
+  background-color: #f8f9fa;
+}
+
+.url-label {
+  font-size: 26rpx;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.url-value {
+  font-size: 26rpx;
+  color: #2563eb;
+  word-break: break-all;
+  line-height: 1.5;
+  background: #fff;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid #e0e0e0;
+  font-family: 'Courier New', monospace;
+  display: block;
+}
+
+/* 控制按钮区域 */
+.control-section {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.control-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.control-btn.primary {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  border: none;
+}
+
+.control-btn.primary:active {
+  background: linear-gradient(135deg, #45a049 0%, #388e3c 100%);
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.4);
+}
+
+.control-btn.secondary {
+  background: #fff;
+  color: #333;
+  border: 2rpx solid #e0e0e0;
+}
+
+.control-btn.secondary:active {
+  background: #f5f5f5;
+  border-color: #d0d0d0;
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.btn-icon-text {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+  line-height: 1;
+}
+
+/* 加载动画 */
+@keyframes loading {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* 横屏适配 */
+@media screen and (orientation: landscape) {
+  .player-container {
+    padding: 20rpx;
+  }
+  
+  .player-wrapper {
+    margin-bottom: 20rpx;
+  }
+  
+  .info-card {
+    margin-bottom: 20rpx;
+  }
+  
+  .control-section {
+    margin-bottom: 20rpx;
+  }
+  
+  .control-btn {
+    height: 70rpx;
+    font-size: 26rpx;
+  }
+  
+  .btn-icon {
+    width: 28rpx;
+    height: 28rpx;
+  }
+}

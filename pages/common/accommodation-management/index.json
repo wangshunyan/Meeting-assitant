@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "住宿管理",
+  "enablePullDownRefresh": false,
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar",
+    "pagination": "/components/pagination/pagination",
+    "pull-refresh": "/components/pull-refresh/pull-refresh"
+  }
+} 

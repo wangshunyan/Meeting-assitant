@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "管理员登录",
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  }
+} 

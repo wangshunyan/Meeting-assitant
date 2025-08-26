@@ -1,0 +1,47 @@
+<!--pages/common/admin-management/index.wxml-->
+<custom-navbar title="管理员管理" showBackButton="{{true}}" />
+
+<pull-refresh id="pullRefresh" refreshing="{{refreshing}}" bindrefresh="onRefresh">
+  <scroll-view scroll-y="true" scroll-top="{{scrollTop}}" scroll-with-animation="true" class="page-scroll-view">
+    <view class="container">
+      
+      <!-- 搜索框 -->
+      <view class="search-container">
+        <search-bar 
+          placeholder="请输入管理员账号" 
+          value="{{searchKeyword}}"
+          bindsearch="onSearch"
+        />
+      </view>
+
+      <!-- 管理员列表 -->
+      <view class="admin-list" wx:if="{{filteredAdminList.length > 0}}">
+        <view class="admin-item" wx:for="{{filteredAdminList}}" wx:key="id">
+          <view class="admin-info">
+            <view class="admin-left">
+              <image class="admin-icon" src="/static/images/icon-admin.png" mode="aspectFit"></image>
+              <text class="admin-username">{{item.username}}</text>
+            </view>
+            <view class="admin-type admin-type-{{item.adminType}}">{{item.adminTypeText}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredAdminList.length === 0}}">
+        <image class="empty-image" src="/static/images/icon-admin.png" mode="aspectFit"></image>
+        <view class="empty-text">{{searchKeyword ? '未找到相关管理员' : '暂无管理员'}}</view>
+      </view>
+
+      <!-- 分页组件 -->
+      <pagination 
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        total-count="{{totalCount}}"
+        show-info="{{true}}"
+        bind:change="onPageChange"
+      />
+
+    </view>
+  </scroll-view>
+</pull-refresh> 

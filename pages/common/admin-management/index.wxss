@@ -1,0 +1,133 @@
+/* pages/common/admin-management/index.wxss */
+
+/* 页面容器 */
+page {
+  background-color: #f6f7fb;
+}
+
+/* 下拉刷新容器适配 - 修复真机导航栏遮挡问题 */
+pull-refresh {
+  height: calc(100vh - 88rpx);
+  display: block;
+}
+
+.container {
+  padding: 30rpx;
+  padding-bottom: 100rpx; /* 为底部安全区域预留空间，确保分页组件完全可见 */
+  box-sizing: border-box;
+}
+
+/* 搜索框容器 */
+.search-container {
+  margin-bottom: 30rpx;
+}
+
+/* 管理员列表 */
+.admin-list {
+  width: 100%;
+}
+
+.admin-item {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.admin-item:last-child {
+  margin-bottom: 0;
+}
+
+.admin-item:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.12);
+}
+
+.admin-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-username {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.admin-type {
+  font-size: 28rpx;
+  color: #666;
+  background-color: #f8f9fa;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid #e9ecef;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  text-align: center;
+}
+
+.empty-image {
+  width: 120rpx;
+  height: 120rpx;
+  opacity: 0.6;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 滚动容器 */
+.page-scroll-view {
+  height: 100%;
+  background-color: #f6f7fb;
+}
+
+/* 管理员左侧区域 */
+.admin-left {
+  display: flex;
+  align-items: center;
+}
+
+.admin-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  opacity: 0.7;
+}
+
+/* 不同管理员类型颜色 */
+.admin-type.admin-type-1 {
+  background-color: #e6f7ff;
+  color: #1890ff;
+  border-color: #91d5ff;
+}
+
+.admin-type.admin-type-2 {
+  background-color: #fff7e6;
+  color: #faad14;
+  border-color: #ffe58f;
+}
+
+.admin-type.admin-type-3 {
+  background-color: #f6ffed;
+  color: #52c41a;
+  border-color: #b7eb8f;
+} 
+
+.admin-type.admin-type-4 {
+    background-color: #f9faeb;
+    color: #eed70d;
+    border-color: #def021;
+  } 

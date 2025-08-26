@@ -1,0 +1,97 @@
+<!--pages/common/change-password/index.wxml-->
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <custom-navbar title="修改密码" showBackButton="{{true}}" bind:back="onBack"></custom-navbar>
+
+  <!-- 页面内容 -->
+  <view class="content-wrapper">
+    <!-- 步骤1: 验证手机和验证码 -->
+    <view class="form-card" wx:if="{{step === 1}}">
+      <!-- 手机号显示 -->
+      <view class="form-item form-item-horizontal">
+        <text class="form-label required">手机号</text>
+        <view class="phone-display flex-fill">{{maskedPhone}}</view>
+      </view>
+      
+      <!-- 分割线 -->
+      <view class="form-divider"></view>
+      
+      <!-- 验证码输入 -->
+      <view class="form-item form-item-horizontal">
+        <text class="form-label required">验证码</text>
+        <view class="code-input-wrapper flex-fill {{codeError ? 'error' : ''}}" >
+          <view class="input-container">
+            <input 
+              class="code-input" 
+              placeholder="请输入验证码" 
+              bindinput="onCodeInput"
+              bindblur="onCodeBlur"
+              bindfocus="onCodeFocus"
+              value="{{code}}" 
+              maxlength="6"
+            />
+            <view class="clear-btn {{code ? 'show' : 'hide'}}" bind:tap="clearCode">
+              <text class="clear-icon">✕</text>
+            </view>
+          </view>
+          <view class="vertical-divider"></view>
+          <button 
+            class="send-code-btn {{isSending ? 'sending' : ''}}" 
+            disabled="{{isSending}}" 
+            bind:tap="sendVerificationCode"
+          >
+            {{sendButtonText}}
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤2: 设置新密码 -->
+    <view class="form-card" wx:if="{{step === 2}}">
+      <view class="form-item form-item-horizontal">
+        <text class="form-label required">新密码</text>
+        <view class="password-input-wrapper flex-fill">
+          <input 
+            class="form-input" 
+            placeholder="请输入新密码" 
+            password="{{!isNewPasswordVisible}}" 
+            bindinput="onNewPasswordInput" 
+            value="{{newPassword}}"
+          />
+          <image 
+            class="password-toggle" 
+            src="/static/images/{{isNewPasswordVisible ? 'eye-open' : 'eye-closed'}}.png" 
+            bind:tap="toggleNewPasswordVisibility" 
+          />
+        </view>
+      </view>
+
+      <view class="form-item form-item-horizontal">
+        <text class="form-label required">确认密码</text>
+        <view class="password-input-wrapper flex-fill">
+          <input 
+            class="form-input" 
+            placeholder="请再次输入新密码"
+            password="{{!isConfirmPasswordVisible}}" 
+            bindinput="onConfirmPasswordInput" 
+            value="{{confirmPassword}}"
+          />
+          <image 
+            class="password-toggle" 
+            src="/static/images/{{isConfirmPasswordVisible ? 'eye-open' : 'eye-closed'}}.png" 
+            bind:tap="toggleConfirmPasswordVisibility" 
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <button class="cancel-btn" bind:tap="onCancel">取消</button>
+      <button class="submit-btn" bind:tap="onNextStep" disabled="{{isSubmitting}}" loading="{{isSubmitting}}">
+        {{step === 1 ? '下一步' : '确认修改'}}
+      </button>
+    </view>
+    
+  </view>
+</view> 
